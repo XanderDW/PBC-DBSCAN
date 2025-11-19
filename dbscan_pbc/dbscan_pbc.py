@@ -91,10 +91,12 @@ class DBSCAN_PBC(DBSCAN):
         # Pad the boundary points
         padded_points, source_idx = self._pad_boundary_points(X, self.eps, L)
         if sample_weight is not None:
-            padded_sample_weight = np.concatenate([
-                sample_weight,
-                sample_weight[source_idx],
-            ])
+            padded_sample_weight = sample_weight
+            if len(source_idx):
+                padded_sample_weight = np.concatenate([
+                    padded_sample_weight,
+                    sample_weight[source_idx],
+                ])
         else:
             padded_sample_weight = None
 
